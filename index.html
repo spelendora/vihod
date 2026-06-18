@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выход из кризиса — тренинг Наталии Архангельской</title>
+<meta name="description" content="Тренинг «Выход из кризиса» с клиническим психологом и гештальт-терапевтом Наталией Архангельской. 6 встреч за 3 недели: переосмысление, работа с внутренним конфликтом и опора, чтобы сделать шаг в новую жизнь.">
+<meta property="og:title" content="Выход из кризиса — тренинг Наталии Архангельской">
+<meta property="og:description" content="3 недели интенсивной работы, которые помогут отпустить старые паттерны и сделать шаг в новую жизнь.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* природная зелёно-песочная палитра: путь из тени к свету */
+    --bg:        #f6f4ec;
+    --bg-soft:   #efece0;
+    --ink:       #23291f;
+    --ink-soft:  #4a5240;
+    --muted:     #7c8470;
+    --line:      #dcd8c8;
+
+    --moss:      #4f6b3a;   /* основной зелёный */
+    --moss-deep: #344a26;   /* глубокий лес */
+    --moss-light:#7d9a5b;
+    --leaf:      #9bbd6e;
+    --gold:      #c9a24b;   /* солнечный свет */
+    --gold-soft: #e2c789;
+    --terra:     #b5764e;
+
+    --r:         22px;
+    --shadow:    0 24px 60px -28px rgba(40,55,30,.45);
+    --shadow-sm: 0 10px 30px -16px rgba(40,55,30,.4);
+    --maxw:      1120px;
+    --ease:      cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--moss);font-weight:600;display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--moss);opacity:.6}
+
+  section{position:relative}
+  .pad{padding:clamp(60px,9vw,120px) 0}
+
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* safety: if JS is disabled, never leave content hidden */
+  .no-js .reveal{opacity:1;transform:none}
+
+  /* ===================== NAV ===================== */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    transition:background .4s,box-shadow .4s,padding .4s;
+    padding:18px 0;
+  }
+  header.nav.scrolled{
+    background:rgba(246,244,236,.86);backdrop-filter:blur(12px);
+    box-shadow:0 1px 0 var(--line);padding:12px 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600}
+  .brand .mark{width:34px;height:34px;flex:0 0 auto}
+  .brand b{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;letter-spacing:.01em}
+  .brand span{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:-2px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--ink-soft);font-weight:500;transition:color .25s}
+  .nav-links a:hover{color:var(--moss)}
+  .nav-cta{
+    background:var(--moss);color:#fff;padding:11px 22px;border-radius:100px;
+    font-size:.9rem;font-weight:600;transition:transform .25s,box-shadow .25s,background .25s;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-cta:hover{transform:translateY(-2px);background:var(--moss-deep)}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    padding:120px 0 70px;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 78% 8%, rgba(226,199,137,.55) 0%, rgba(226,199,137,0) 46%),
+      linear-gradient(180deg,#eef1e2 0%, #e7ead8 38%, #dfe6cf 100%);
+  }
+  /* солнечные лучи */
+  .rays{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;mix-blend-mode:screen}
+  .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  @media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+
+  .hero h1{font-size:clamp(2.7rem,7vw,5rem);margin:18px 0 0}
+  .hero h1 em{font-style:normal;color:var(--moss);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;background:var(--gold-soft);z-index:-1;border-radius:4px}
+  .hero .lede{font-size:clamp(1.05rem,2.2vw,1.32rem);color:var(--ink-soft);max-width:30ch;margin:22px 0 0;font-weight:400}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6em;border-radius:100px;font-weight:600;
+    transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s;cursor:pointer;border:0;
+    font-family:inherit;font-size:1rem;
+  }
+  .btn-primary{background:var(--moss);color:#fff;padding:16px 30px;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{transform:translateY(-3px);background:var(--moss-deep);box-shadow:var(--shadow)}
+  .btn-ghost{background:transparent;color:var(--moss-deep);padding:16px 22px;border:1.5px solid var(--moss);}
+  .btn-ghost:hover{background:var(--moss);color:#fff}
+  .hero-meta{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .hero-meta div{display:flex;flex-direction:column}
+  .hero-meta b{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--moss-deep);line-height:1}
+  .hero-meta small{font-size:.8rem;color:var(--muted);letter-spacing:.04em;margin-top:4px}
+
+  /* portrait */
+  .portrait{position:relative}
+  .portrait .frame{
+    position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+  .portrait .leaf-deco{position:absolute;z-index:-1}
+  .badge-card{
+    position:absolute;left:-18px;bottom:26px;background:#fff;border-radius:18px;padding:14px 18px;
+    box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;max-width:240px;
+  }
+  .badge-card .ic{width:38px;height:38px;border-radius:10px;background:var(--bg-soft);display:grid;place-items:center;flex:0 0 auto}
+  .badge-card b{font-size:.92rem}
+  .badge-card small{display:block;font-size:.76rem;color:var(--muted)}
+  @media(max-width:920px){.portrait{max-width:420px;margin:0 auto}}
+
+  /* ===================== marquee credentials ===================== */
+  .creds{background:var(--moss-deep);color:#eef1e2;padding:18px 0;overflow:hidden}
+  .creds .track{display:flex;gap:50px;width:max-content;animation:slide 32s linear infinite;white-space:nowrap}
+  .creds .track span{font-family:'Cormorant Garamond',serif;font-size:1.25rem;display:inline-flex;align-items:center;gap:50px;opacity:.92}
+  .creds .track span::after{content:"✦";color:var(--gold-soft);font-size:.8rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ===================== about / trust ===================== */
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+  @media(max-width:880px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .quote-cn{position:relative;background:var(--bg-soft);border-radius:var(--r);padding:40px 38px;border:1px solid var(--line)}
+  .quote-cn .big{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.25;color:var(--moss-deep)}
+  .quote-cn .hint{margin-top:18px;color:var(--ink-soft);font-size:1.02rem}
+  .ideo{display:flex;gap:14px;margin-top:26px}
+  .ideo div{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .ideo b{font-family:'Cormorant Garamond',serif;font-size:1.3rem;display:block;color:var(--moss)}
+  .ideo small{font-size:.82rem;color:var(--muted)}
+
+  .h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+  .lead{font-size:1.1rem;color:var(--ink-soft);margin-top:18px;max-width:54ch}
+
+  .trust-list{margin-top:30px;display:grid;gap:14px}
+  .trust-list li{list-style:none;display:flex;gap:14px;align-items:flex-start}
+  .trust-list .tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;margin-top:2px}
+  .trust-list .tick svg{width:14px;height:14px}
+  .trust-list b{font-weight:600}
+  .trust-list p{font-size:.96rem;color:var(--ink-soft)}
+
+  /* ===================== program ===================== */
+  .prog{background:linear-gradient(180deg,#f1efe4,#eef1e2)}
+  .prog-head{text-align:center;max-width:720px;margin:0 auto 54px}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 26px;
+    transition:transform .4s var(--ease),box-shadow .4s,border-color .4s;position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--leaf);transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease)}
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+  .card:hover::before{transform:scaleY(1)}
+  .card .num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);line-height:1}
+  .card h3{font-size:1.4rem;margin:12px 0 8px}
+  .card p{font-size:.96rem;color:var(--ink-soft)}
+
+  /* ===================== schedule ===================== */
+  .sched-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+  @media(max-width:880px){.sched-grid{grid-template-columns:1fr;gap:36px}}
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--leaf),var(--gold))}
+  .tl-item{position:relative;padding:0 0 26px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:4px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--moss-light);box-shadow:0 0 0 4px var(--bg)}
+  .tl-item .date{font-weight:700;color:var(--moss-deep)}
+  .tl-item .time{display:inline-block;margin-left:10px;font-size:.85rem;color:#fff;background:var(--moss-light);padding:2px 10px;border-radius:100px}
+  .tl-item p{font-size:.92rem;color:var(--muted);margin-top:2px}
+  .sched-side{background:var(--moss-deep);color:#eef1e2;border-radius:var(--r);padding:38px 34px;box-shadow:var(--shadow)}
+  .sched-side h3{color:#fff;font-size:1.9rem}
+  .sched-side ul{list-style:none;margin-top:22px;display:grid;gap:16px}
+  .sched-side li{display:flex;gap:13px;align-items:flex-start;font-size:1rem}
+  .sched-side li svg{flex:0 0 auto;width:22px;height:22px;margin-top:2px;color:var(--gold-soft)}
+  .sched-side .note{margin-top:26px;font-size:.86rem;color:#c7cfb6;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+
+  /* ===================== warning ===================== */
+  .warn{background:#fbf7ec;border:1px solid var(--gold-soft);border-radius:var(--r);padding:34px 32px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;box-shadow:var(--shadow-sm)}
+  @media(max-width:620px){.warn{grid-template-columns:1fr}}
+  .warn .wic{width:52px;height:52px;border-radius:14px;background:var(--gold-soft);display:grid;place-items:center}
+  .warn h3{font-size:1.5rem;color:var(--terra)}
+  .warn ul{margin:12px 0 0 0;padding-left:20px;color:var(--ink-soft)}
+  .warn li{margin:6px 0}
+
+  /* ===================== pricing ===================== */
+  .price{background:linear-gradient(180deg,#eef1e2,#e6ead7)}
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:880px;margin:48px auto 0}
+  @media(max-width:740px){.plans{grid-template-columns:1fr}}
+  .plan{background:#fff;border-radius:var(--r);padding:38px 34px;border:1px solid var(--line);position:relative;transition:transform .4s var(--ease),box-shadow .4s}
+  .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .plan.pro{border:2px solid var(--moss);box-shadow:var(--shadow)}
+  .plan .tag{position:absolute;top:-13px;left:34px;background:var(--gold);color:#3a2c0c;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:100px}
+  .plan h3{font-size:1.7rem}
+  .plan .amount{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--moss-deep);margin:8px 0 2px;line-height:1}
+  .plan .amount small{font-size:1.1rem;color:var(--muted)}
+  .plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:13px}
+  .plan li{display:flex;gap:11px;align-items:flex-start;font-size:.97rem}
+  .plan li svg{flex:0 0 auto;width:20px;height:20px;color:var(--moss-light);margin-top:2px}
+  .plan li.off{opacity:.42}
+  .plan li.off svg{color:var(--muted)}
+  .plan .btn{width:100%;justify-content:center}
+  .plan.std .btn{background:transparent;border:1.5px solid var(--moss);color:var(--moss-deep)}
+  .plan.std .btn:hover{background:var(--moss);color:#fff}
+
+  /* ===================== contact / CTA ===================== */
+  .cta{position:relative;overflow:hidden;color:#eef1e2;background:var(--moss-deep)}
+  .cta .rays2{position:absolute;inset:0;opacity:.5;mix-blend-mode:screen}
+  .cta-inner{position:relative;z-index:2;text-align:center;max-width:760px;margin:0 auto}
+  .cta h2{color:#fff;font-size:clamp(2.1rem,5vw,3.4rem)}
+  .cta p{font-size:1.15rem;color:#cdd5bd;margin-top:16px}
+  .contacts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+  .cbtn{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;padding:14px 22px;border-radius:100px;font-weight:600;transition:transform .25s,background .25s}
+  .cbtn:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+  .cbtn.wa:hover{background:#25955a;border-color:#25955a}
+  .cbtn.tg:hover{background:#2aa0da;border-color:#2aa0da}
+  .cbtn.tel:hover{background:var(--gold);color:#3a2c0c;border-color:var(--gold)}
+  .cbtn svg{width:22px;height:22px}
+
+  /* ===================== footer ===================== */
+  footer{background:#1d2417;color:#9aa388;padding:46px 0 38px;font-size:.88rem}
+  .foot-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-inner .brand b{color:#e3e8d6}
+  .foot-inner .brand span{color:#7f896c}
+  footer .legal{max-width:560px;color:#737d62;font-size:.78rem;line-height:1.5;margin-top:24px;border-top:1px solid #2c3422;padding-top:18px}
+  footer a:hover{color:#cdd5bd}
+
+  /* ===================== sticky mobile cta ===================== */
+  .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(246,244,236,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px;display:none;gap:10px}
+  .mobile-cta .btn{flex:1;justify-content:center;padding:13px}
+  .mobile-cta .btn-primary{font-size:.95rem}
+  @media(max-width:860px){.mobile-cta{display:flex}body{padding-bottom:74px}}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#4f6b3a"/>
+        <path d="M20 30c0-6 3-11 8-13-1 6-4 10-8 13Zm0 0c0-6-3-11-8-13 1 6 4 10 8 13Z" fill="#9bbd6e"/>
+        <circle cx="28" cy="13" r="3" fill="#e2c789"/>
+      </svg>
+      <div><b>A&amp;B Coach</b><span>Тренинговый центр</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">О тренере</a>
+      <a href="#program">Программа</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#pricing">Стоимость</a>
+    </nav>
+    <a href="#pricing" class="nav-cta">Записаться</a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <svg class="rays" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f4e3b4" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#f4e3b4" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(1080 -40)">
+      <polygon points="0,0 -120,900 60,900" fill="url(#ray)" opacity=".55"/>
+      <polygon points="0,0 -260,900 -120,900" fill="url(#ray)" opacity=".4"/>
+      <polygon points="0,0 60,900 220,900" fill="url(#ray)" opacity=".35"/>
+      <polygon points="0,0 220,900 420,900" fill="url(#ray)" opacity=".25"/>
+    </g>
+  </svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Тренинг · 6 встреч · 3 недели</span>
+      <h1 class="reveal d1">Выход из&nbsp;<em>кризиса</em></h1>
+      <p class="lede reveal d2">Для тех, кому нужны переосмысление и&nbsp;рука поддержки, когда старые способы перестали действовать.</p>
+      <div class="hero-cta reveal d3">
+        <a href="#pricing" class="btn btn-primary">Выбрать участие
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#program" class="btn btn-ghost">Что внутри</a>
+      </div>
+      <div class="hero-meta reveal d4">
+        <div><b>6</b><small>живых встреч</small></div>
+        <div><b>2,5 ч+</b><small>каждая встреча</small></div>
+        <div><b>∞</b><small>чат поддержки</small></div>
+      </div>
+    </div>
+
+    <div class="portrait reveal d2">
+      <svg class="leaf-deco" style="top:-26px;right:-10px;width:120px" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M60 110C60 70 80 40 110 28 104 70 86 98 60 110Z" fill="#9bbd6e" opacity=".5"/>
+        <path d="M60 110C60 70 40 40 10 28 16 70 34 98 60 110Z" fill="#7d9a5b" opacity=".4"/>
+      </svg>
+      <div class="frame">
+        <img src="assets/natalia.jpg" alt="Наталия Архангельская — клинический психолог, гештальт-терапевт" loading="eager">
+      </div>
+      <div class="badge-card">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f6b3a" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 18.6 7.2 17l.9-5.4L4.2 7.7l5.4-.8L12 2Z"/></svg>
+        </div>
+        <div>
+          <b>Наталия Архангельская</b>
+          <small>Клинический психолог, гештальт-терапевт</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CREDENTIALS MARQUEE ===================== -->
+<div class="creds" aria-hidden="true">
+  <div class="track">
+    <span>Клинический психолог</span><span>Гештальт-терапевт</span><span>Социальный психолог</span><span>Семейный психолог</span><span>Тренер по НЛП</span><span>Тренер по коучингу</span><span>Тренер по эннеаграмме</span>
+    <span>Клинический психолог</span><span>Гештальт-терапевт</span><span>Социальный психолог</span><span>Семейный психолог</span><span>Тренер по НЛП</span><span>Тренер по коучингу</span><span>Тренер по эннеаграмме</span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT / TRUST ===================== -->
+<section class="pad" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="quote-cn">
+        <div class="big">«На китайском языке кризис пишется двумя иероглифами: один означает опасность, другой&nbsp;— возможность».</div>
+        <div class="hint">Если человек успешно переживает кризис, он выходит на новую ступень своей жизни. Цель курса&nbsp;— дать знания, которые помогут это сделать.</div>
+        <div class="ideo">
+          <div><b>危</b><small>опасность</small></div>
+          <div><b>机</b><small>возможность</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">О тренере и подходе</span>
+      <h2 class="h2">Бережное сопровождение, а не советы со&nbsp;стороны</h2>
+      <p class="lead">Каждый человек однажды оказывается в ситуации, когда старые способы перестают действовать и нет понимания, куда двигаться. В этот момент важно не оставаться в одиночестве.</p>
+      <ul class="trust-list">
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#23291f" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><b>Опыт и квалификация.</b><p>Клинический и семейный психолог, гештальт-терапевт, тренер по НЛП, коучингу и эннеаграмме.</p></div>
+        </li>
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#23291f" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><b>Атмосфера принятия.</b><p>Курс построен на принципах уважения, принятия и поддержки. Работа в парах создаёт тёплую доверительную среду.</p></div>
+        </li>
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#23291f" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><b>Практика, а не лекции.</b><p>Конкретные техники и методики, которые помогают выявить и разрешить внутренний конфликт.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAM ===================== -->
+<section class="pad prog" id="program">
+  <div class="wrap">
+    <div class="prog-head reveal">
+      <span class="eyebrow" style="justify-content:center">Содержание тренинга</span>
+      <h2 class="h2">Путь из кризиса&nbsp;— шаг за шагом</h2>
+      <p class="lead" style="margin:18px auto 0">Семь тем, которые ведут от понимания природы кризиса к&nbsp;накоплению ресурсов и&nbsp;шагу в&nbsp;новую жизнь.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="num">01</div><h3>Что такое кризис</h3><p>Виды кризисов и почему нет градации, какой из них сложнее: многое зависит от личных особенностей человека.</p></div>
+      <div class="card reveal d1"><div class="num">02</div><h3>Причины кризиса</h3><p>Что приводит человека в точку, где прежние опоры перестают держать.</p></div>
+      <div class="card reveal"><div class="num">03</div><h3>Этапы выхода</h3><p>Понятная карта восстановления: какие стадии проходит человек на пути из кризиса.</p></div>
+      <div class="card reveal d1"><div class="num">04</div><h3>Внутренний конфликт</h3><p>Основополагающий триггер кризиса — учимся его видеть и распознавать.</p></div>
+      <div class="card reveal"><div class="num">05</div><h3>Ограничивающие убеждения</h3><p>Виды установок, лежащих в основе внутренних конфликтов, и как они работают.</p></div>
+      <div class="card reveal d1"><div class="num">06</div><h3>Ресурсы</h3><p>Осознавание и накопление внутренних ресурсов — опора для новой ступени жизни.</p></div>
+      <div class="card reveal" style="grid-column:1/-1"><div class="num">07</div><h3>Техники разрешения конфликта</h3><p>Практические техники и методики, помогающие выявить и разрешить внутренний конфликт — то, ради чего и собирается группа.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHEDULE ===================== -->
+<section class="pad" id="schedule">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:680px;margin:0 auto 50px">
+      <span class="eyebrow" style="justify-content:center">Как организован курс</span>
+      <h2 class="h2">3 недели подряд, 6 живых встреч</h2>
+    </div>
+    <div class="sched-grid">
+      <div class="timeline reveal">
+        <div class="tl-item"><span class="date">24 июня</span><span class="time">18:30</span><p>Встреча 1 — старт группы</p></div>
+        <div class="tl-item"><span class="date">27 июня</span><span class="time">11:30</span><p>Встреча 2</p></div>
+        <div class="tl-item"><span class="date">1 июля</span><span class="time">18:30</span><p>Встреча 3</p></div>
+        <div class="tl-item"><span class="date">4 июля</span><span class="time">11:30</span><p>Встреча 4</p></div>
+        <div class="tl-item"><span class="date">8 июля</span><span class="time">18:30</span><p>Встреча 5</p></div>
+        <div class="tl-item"><span class="date">11 июля</span><span class="time">11:30</span><p>Встреча 6 — завершение</p></div>
+      </div>
+      <div class="sched-side reveal d1">
+        <h3>Что входит в формат</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><div><b>Живые вебинары.</b> Возможность задавать вопросы в процессе.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 11a5 5 0 1 0-10 0M3 20a7 7 0 0 1 18 0"/></svg><div><b>Работа в парах.</b> Тёплая доверительная атмосфера и практика.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 5 2 12l6 2 2 6 3-4 5 3 3-14Z"/></svg><div><b>Общий чат в Telegram.</b> Поддержка между встречами.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>От 2,5 часов</b> каждая встреча — длительность зависит от динамики группы.</div></li>
+        </ul>
+        <p class="note">Курс наполнен практическими инструментами и работой в парах. Он построен на принципах уважения, принятия и поддержки — чтобы отпустить старые паттерны и сделать шаг в новую жизнь.</p>
+      </div>
+    </div>
+
+    <!-- warning -->
+    <div class="warn reveal" style="margin-top:46px">
+      <div class="wic">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b5764e" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      </div>
+      <div>
+        <h3>Важно: для кого этот тренинг</h3>
+        <p style="color:var(--ink-soft);margin-top:6px">Тренинг предназначен для психически здоровых людей. Он <b>не предназначен</b>:</p>
+        <ul>
+          <li>для психически нездоровых людей;</li>
+          <li>для людей, переживающих горе или утрату — тренинг может оказать поддерживающее действие, но не разработан для специфической работы по этим направлениям.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="pad price" id="pricing">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto">
+      <span class="eyebrow" style="justify-content:center">Стоимость участия</span>
+      <h2 class="h2">Выберите подходящий вариант</h2>
+      <p class="lead" style="margin:16px auto 0">Два формата — с индивидуальным сопровождением и&nbsp;базовый. Оба включают живые встречи, работу в парах и&nbsp;общий чат.</p>
+    </div>
+    <div class="plans">
+      <div class="plan pro reveal">
+        <div class="tag">Максимум поддержки</div>
+        <h3>Профи</h3>
+        <div class="amount">33 555 <small>₽</small></div>
+        <p style="color:var(--muted);font-size:.9rem">+ личная работа с тренером</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Участие во всех вебинарах</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Возможность задавать вопросы</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Работа в парах</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Участие в общем чате</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg><b>2 индивидуальные консультации</b> по 50–55 минут</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Выбрать «Профи»</a>
+      </div>
+      <div class="plan std reveal d1">
+        <h3>Стандарт</h3>
+        <div class="amount">18 555 <small>₽</small></div>
+        <p style="color:var(--muted);font-size:.9rem">базовое участие в группе</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Участие во всех вебинарах</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Возможность задавать вопросы</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Работа в парах</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Участие в общем чате</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>Индивидуальные консультации</li>
+        </ul>
+        <a href="#contact" class="btn">Выбрать «Стандарт»</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA / CONTACT ===================== -->
+<section class="pad cta" id="contact">
+  <svg class="rays2" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="ray2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c789" stop-opacity=".5"/><stop offset="1" stop-color="#e2c789" stop-opacity="0"/></linearGradient></defs>
+    <g transform="translate(720 -60)">
+      <polygon points="0,0 -200,600 -40,600" fill="url(#ray2)"/>
+      <polygon points="0,0 40,600 200,600" fill="url(#ray2)"/>
+      <polygon points="0,0 -340,600 -200,600" fill="url(#ray2)" opacity=".6"/>
+      <polygon points="0,0 200,600 360,600" fill="url(#ray2)" opacity=".6"/>
+    </g>
+  </svg>
+  <div class="wrap cta-inner reveal">
+    <span class="eyebrow" style="color:var(--gold-soft);justify-content:center">Запись на тренинг</span>
+    <h2>Не бойтесь сделать первый шаг</h2>
+    <p>Никто не сможет изменить вашу жизнь, кроме вас. Напишите или позвоните&nbsp;— и&nbsp;мы подберём подходящий формат участия.</p>
+    <div class="contacts">
+      <a href="tel:+79251250085" class="cbtn tel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+        8 925 125 00 85
+      </a>
+      <a href="https://wa.me/79251250085" class="cbtn wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.9.9-2.8-.2-.3A8 8 0 1 1 12 20Zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.3 7.3 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4a.5.5 0 0 0 0-.5L9 6.6c-.1-.3-.3-.3-.5-.3h-.4a.9.9 0 0 0-.6.3 2.6 2.6 0 0 0-.8 1.9 4.5 4.5 0 0 0 1 2.4 10.3 10.3 0 0 0 3.9 3.4c.5.2 1 .4 1.3.5a3.2 3.2 0 0 0 1.5.1 2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3Z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://t.me/Arhangel_nata" class="cbtn tg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.1 13 1.3 11.5c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.4 1.6Z"/></svg>
+        Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <a href="#top" class="brand">
+        <svg class="mark" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#4f6b3a"/>
+          <path d="M20 30c0-6 3-11 8-13-1 6-4 10-8 13Zm0 0c0-6-3-11-8-13 1 6 4 10 8 13Z" fill="#9bbd6e"/>
+          <circle cx="28" cy="13" r="3" fill="#e2c789"/>
+        </svg>
+        <div><b>A&amp;B Coach</b><span>Тренинговый центр</span></div>
+      </a>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="tel:+79251250085">8 925 125 00 85</a>
+        <a href="mailto:soachinf@mail.ru">soachinf@mail.ru</a>
+        <a href="https://t.me/Arhangel_nata" target="_blank" rel="noopener">@Arhangel_nata</a>
+      </div>
+    </div>
+    <div class="legal">
+      ИП Архангельская Наталия Владимировна · ИНН 683101682218<br>
+      Вся информация на сайте носит информационный характер и не является публичной офертой, определяемой положениями статьи 437 (2) Гражданского кодекса РФ.
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== STICKY MOBILE CTA ===================== -->
+<div class="mobile-cta">
+  <a href="#pricing" class="btn btn-primary">Записаться</a>
+  <a href="https://wa.me/79251250085" class="btn btn-ghost" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // subtle parallax on hero rays
+  const rays=document.querySelector('.hero .rays');
+  if(rays && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+    addEventListener('scroll',()=>{rays.style.transform=`translateY(${window.scrollY*0.18}px)`;},{passive:true});
+  }
+</script>
+</body>
+</html>
